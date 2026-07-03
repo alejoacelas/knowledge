@@ -29,3 +29,6 @@ Method:
 - One folder per question (`children/`, `bipolar-ii/`) — each holds the current
   base-rate pass for that question. A pass is: the decision, the reference class
   chosen for it, the rate that class shows, and what it implies.
+- `reference-classes.md` — the reusable family of classes (the compounding-career
+  spine, and the sign / era / type axes we cut along). Passes cite a cut from here
+  instead of re-deriving one; the interesting move is often comparing cuts.
