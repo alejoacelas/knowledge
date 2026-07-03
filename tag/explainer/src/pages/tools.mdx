@@ -1,0 +1,26 @@
+---
+layout: ../layouts/Wiki.astro
+title: "Tools & deliverables"
+subtitle: "What it can actually make."
+---
+
+import Term from '../components/Term.astro';
+import Callout from '../components/Callout.astro';
+
+Because the sandbox is a real computer, Claude Tag produces real artifacts, not just chat replies. Four kinds of deliverable land back in the thread:
+
+- **Replies and summaries** — the ordinary case.
+- **Files and charts** — for example, a chart built from a CSV someone dropped in the channel.
+- **Living pages** — a document Claude edits *in place*, good for a recurring digest or a standing status report.
+- **Draft pull requests** — for code work, Claude opens a <Term id="pr">PR</Term> through the Claude GitHub App and posts the link. The deliverable is a reviewable change, not a snippet pasted into chat.
+
+## Connectors
+
+A <Term id="connector">connector</Term> is how Claude reaches outside systems: a configured link — to Google Drive, a Git repo, GitHub — that gives it tools to read from or act on that system. Two properties matter:
+
+- Connectors are attached **per channel by an admin**, not per user.
+- Each carries **its own memory and its own <Term id="spend-cap">spend cap</Term>**, so a channel's authority and budget are bounded independently.
+
+<Callout type="unknown">
+A wider connector catalog (Vercel, Datadog, Stripe, Notion, Linear, and others) appears in third-party write-ups, not primary docs — treat it as reported. And whether Claude Tag supports <Term id="mcp">MCP</Term> as a first-class native surface, or only reaches it through third-party gateways, is not confirmed. Treat "native MCP" as unverified.
+</Callout>

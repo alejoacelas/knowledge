@@ -1,0 +1,23 @@
+---
+layout: ../layouts/Wiki.astro
+title: "Design principles"
+subtitle: "The bets underneath the product."
+---
+
+import Term from '../components/Term.astro';
+import Callout from '../components/Callout.astro';
+
+Strip away the features and a handful of design bets remain.
+
+- **Multiplayer over private sessions.** One visible Claude per channel makes AI work a shared team artifact instead of siloed DMs — fixing the old app's problem, where work-in-flight was invisible to everyone but you.
+- **Accumulated context is the value.** Everyone gets the same model; the differentiator is compounding memory that removes re-explanation. It is a deliberate stickiness bet — and, critics note, a two-edged one, concentrating sensitive knowledge in a vendor-held store.
+- **Initiative makes it a teammate.** <Term id="ambient">Ambient</Term> monitoring is what separates a teammate from a tool — but it is also what inverts the consent model from "reads on request" to "reads continuously."
+- **Scoped identity as the containment primitive.** Anthropic deliberately declines to build one omniscient org brain, partitioning Claude into department-scoped identities whose memory and tools do not cross drawn lines — mirroring human need-to-know walls.
+- **Oversight by observability, not approval.** Governance is spend caps and an attributed audit log, not a human gate on every action.
+- **Identity-based access over impersonation.** Claude acts as itself, with credentials injected at the edge (the <Term id="agent-proxy">Agent Proxy</Term>) and a network that is <Term id="egress">closed by default</Term>.
+
+<Callout type="key">
+Where Claude Cowork chose to contain the *environment* (a VM) so users would not have to judge shell commands, Claude Tag chooses to contain *information* along admin-drawn channel-identity lines — because it cannot sandbox its real workspace (a live, human-shared Slack) and cannot gate every ambient action.
+</Callout>
+
+That framing is grounded in Anthropic's own scoping language, but it is a synthesis, not a slogan they use. For everything this guide is *not* certain about, see the open threads flagged throughout — and the [reading packet](https://github.com/alejoacelas/learn/blob/main/tag/claude-tag-readings.md) this was built from.

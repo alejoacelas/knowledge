@@ -1,0 +1,29 @@
+---
+layout: ../layouts/Wiki.astro
+title: "Governance & security"
+subtitle: "Oversight by observability — and the one hard problem."
+---
+
+import Term from '../components/Term.astro';
+import Callout from '../components/Callout.astro';
+
+Claude Tag is built to be run by an IT admin, and its controls reflect that.
+
+## The control surfaces
+
+- **Scoped identities** per function, each with isolated tools, memory, and budget.
+- **Spend caps** at both the org and channel level — over-budget work is declined, not silently truncated.
+- **An audit console** logging every task, memory write, and network call, each tagged with the person who asked. Actions also appear in each connected system's own logs.
+- **Admin-gated setup** — only Owners configure it, and migrating from the old app is itself an opt-in decision.
+
+The philosophy is **oversight by observability**: rather than gating each autonomous action behind a human click, the system makes actions *bounded* (spend caps) and *fully traceable* (audit) after the fact.
+
+## The one hard problem: prompt injection
+
+Because Claude reads channel content and can act on it, any message is a potential instruction. A channel member — or an outside message quoted into a channel — can try to redirect it. This is <Term id="prompt-injection">prompt injection</Term>, and <Term id="ambient">ambient mode</Term> widens it: everything Claude reads becomes a candidate command.
+
+The defenses are the closed network (<Term id="egress">default-deny egress</Term>) and the disposable <Term id="sandbox">sandbox</Term>, which limit what a hijacked session can *do*. But there is a structural gap: an injected session can look **identical in the logs** to a legitimate one, because the difference is in intent, not mechanics. Post-hoc audit does not cleanly catch it — which is the real reason ambient mode ships off.
+
+<Callout type="unknown">
+No confirmed public exploit or advisory specific to Claude Tag was found; a Slack-related injection demonstration is reported but not independently verified. The general risk *class*, however, is well established across AI agents that read untrusted content and can act.
+</Callout>

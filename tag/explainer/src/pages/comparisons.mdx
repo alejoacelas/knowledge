@@ -1,0 +1,28 @@
+---
+layout: ../layouts/Wiki.astro
+title: "Tag vs Code vs Cowork"
+subtitle: "Same model, three very different bodies."
+---
+
+import Term from '../components/Term.astro';
+import Callout from '../components/Callout.astro';
+
+Anthropic now ships three agents on the same underlying model and the same <Term id="agent-loop">agent loop</Term>. They differ in *where they run*, *what they remember*, and *who watches*.
+
+<div class="table-wrap">
+
+| | Claude Code | Claude Cowork | Claude Tag |
+|---|---|---|---|
+| **Surface** | Terminal / IDE | Desktop app | Slack channel |
+| **Runs in** | A process on your machine | A VM on your machine | An <Term id="ephemeral">ephemeral</Term> <Term id="sandbox">sandbox</Term> in Anthropic's cloud |
+| **Persistent memory** | None — just local files you keep | The VM's environment | Yes — accumulating, channel/workspace-scoped, admin-governed |
+| **Who uses it** | One developer | One person | A whole team (<Term id="multiplayer">multiplayer</Term>) |
+| **Oversight** | You approve at the terminal | You supervise the VM | Async; steer by replying; audit after the fact |
+
+</div>
+
+## The sharpest contrast
+
+It is with Claude Code, and it answers a question people often ask: **Claude Code has no persistent state.** Each session starts fresh, and any "memory" is just a `CLAUDE.md` file you maintain by hand, for yourself.
+
+Claude Tag inverts that. Its memory is persistent, server-side, shared across a team, and governed by admins. And the unit it organizes around is not a repo or a person — it is **the channel**. That single difference is the reason Tag needs an entire governance layer that Code never did.

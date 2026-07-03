@@ -1,0 +1,21 @@
+---
+import Wiki from '../layouts/Wiki.astro';
+import { glossary } from '../data/glossary';
+
+const entries = Object.values(glossary).sort((a, b) =>
+  a.term.toLowerCase().localeCompare(b.term.toLowerCase()),
+);
+---
+
+<Wiki title="Glossary" subtitle="Precise definitions for the terms used throughout. Link here from any dotted term.">
+  <dl class="glossary">
+    {
+      entries.map((e) => (
+        <>
+          <dt id={e.id}>{e.term}</dt>
+          <dd>{e.def}</dd>
+        </>
+      ))
+    }
+  </dl>
+</Wiki>

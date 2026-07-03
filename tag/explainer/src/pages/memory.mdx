@@ -1,0 +1,30 @@
+---
+layout: ../layouts/Wiki.astro
+title: "Memory"
+subtitle: "The feature people most misunderstand."
+---
+
+import Term from '../components/Term.astro';
+import Callout from '../components/Callout.astro';
+
+Memory is Claude Tag's defining feature and the source of most of the confusion around it. Here is the precise picture.
+
+**It is persistent, and it accumulates.** Unlike the old stateless Slack app, Claude Tag retains context rather than discarding it after each task. As it follows a channel, it builds up the team's working context — who owns what, active projects, terminology, decisions.
+
+**It is scoped to channels and workspaces.** Memory lives per channel and per <Term id="workspace">workspace</Term>. Whether it crosses *between* channels is the crux, and the honest answer has three parts:
+
+- **Public channels share automatically** within a workspace. A decision recorded in `#data-eng` is available when you ask in `#analytics` — no extra permission needed.
+- **Private channels are asymmetric.** They can *read* workspace memory, but what they learn is written only to their own store and is never reported back out to the workspace.
+- **Admin-drawn identity lines are hard walls.** An organization can set up separate Claude identities per function; one configured for sales "won't pass on memories to one set up for engineering." Reaching across those lines needs explicit permission — and there is no free-text search across everything, so you have to name the channel you want.
+
+So the flat statement you will see in some coverage — *"there is no memory across channels"* — is not wrong so much as partial. It describes the walls between separate identities and DMs, and it coexists with automatic sharing among public channels inside one identity's workspace.
+
+## "Shared enterprise memory" is press language
+
+That phrase comes from headlines, not from Anthropic. There is **no org-wide pooled brain.** "Shared" is true only in two narrow senses: *multiplayer* (one Claude per channel, shared by its people) and *workspace-wide for public channels*. Anthropic's own scoping statements actively rule out a single omniscient store.
+
+**It is a governed surface.** Admins can view, edit, and delete memory, and an audit console logs every memory write. This is a real, operable thing — not a black box you cannot reach into.
+
+<Callout type="unknown">
+**How memory is stored is not public.** Anthropic states the behavior and the scoping but never the mechanism — no schema, index type, or retrieval method. Claims that it is a vector database, a knowledge graph, or "per-thread sandbox memory" are all speculation. A reasonable prior, drawn from open-source analogs like Hermes Agent and OpenClaw, is that "memory" here is **curated, human-readable text injected into the prompt** rather than an opaque store — but that is inference, not confirmation. It is also unknown whether cross-channel access *copies* memory or *fetches* it on demand.
+</Callout>

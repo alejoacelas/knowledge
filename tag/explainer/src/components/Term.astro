@@ -1,0 +1,15 @@
+---
+import { glossary } from '../data/glossary';
+
+interface Props {
+  id: keyof typeof glossary | string;
+}
+const { id } = Astro.props;
+const entry = glossary[id as string];
+if (!entry) {
+  throw new Error(`<Term id="${id}"> has no entry in glossary.ts`);
+}
+---
+{/* Keep the slot and tooltip adjacent with no whitespace so a following */}
+{/* punctuation mark (".", ",") sits tight against the term. */}
+<span class="term" tabindex="0"><slot>{entry.term}</slot><span class="tooltip" role="tooltip"><span class="tooltip-term">{entry.term}</span><span class="tooltip-def">{entry.def}</span><a class="tooltip-more" href={`/glossary/#${entry.id}`}>glossary &rsaquo;</a></span></span>

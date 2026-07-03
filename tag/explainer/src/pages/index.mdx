@@ -1,0 +1,30 @@
+---
+layout: ../layouts/Wiki.astro
+title: "Claude Tag, explained"
+subtitle: "A field guide to Anthropic's Slack-native agent — what it is, how it works, and where the real boundaries are."
+---
+
+import Term from '../components/Term.astro';
+import Callout from '../components/Callout.astro';
+
+Claude Tag is an AI agent that lives inside a Slack channel as a shared teammate. You bring it into a channel, `@Claude` it with a task, and it works — reading the conversation, running code, producing files or draft pull requests, and posting results back where everyone can see them. It launched in beta on 23 June 2026 for Enterprise and Team plans, replacing the older "Claude in Slack" app (which retires around 3 August 2026).
+
+Three things make it a genuine departure, not just a chatbot in a sidebar:
+
+- **It's <Term id="multiplayer">multiplayer</Term>.** There is one Claude per channel that everyone shares — not a private DM bot per person. Anyone can see what it is doing and pick up where a colleague left off.
+- **It remembers.** It keeps <Term id="persistent">persistent</Term> memory scoped to the channel and workspace, so the team stops re-explaining its projects, vocabulary, and decisions. This is the feature people most often get wrong — see [Memory](/memory/).
+- **It runs in the cloud.** The actual work happens in a disposable <Term id="sandbox">sandbox</Term> on Anthropic's servers — nothing is installed on your machine or inside your network.
+
+<Callout type="key">
+Claude Tag is a persistent, shared teammate whose *body* is an ephemeral cloud computer and whose *memory* is a governed, channel-scoped store.
+</Callout>
+
+## How to read this
+
+The pages are short and meant to be read in order — use the sidebar or the **Next** links at the bottom. Any word with a **dotted underline** has a precise definition; hover it (or tab to it) to see the card, and there's a full [Glossary](/glossary/) at the end.
+
+One habit worth carrying through: separate **what Anthropic documents** (the behavior — scoping, permissions, lifecycle) from **what is inferred or speculated** (mostly the internals — how the memory is actually stored). Wherever that line matters, this guide flags it in a box like this:
+
+<Callout type="unknown">
+These boxes mark things Anthropic has *not* disclosed, where public claims are inference or reverse-engineering rather than confirmed fact.
+</Callout>

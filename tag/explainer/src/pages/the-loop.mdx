@@ -1,0 +1,22 @@
+---
+layout: ../layouts/Wiki.astro
+title: "The working loop"
+subtitle: "From a tag to a finished task — and when it acts on its own."
+---
+
+import Term from '../components/Term.astro';
+import Callout from '../components/Callout.astro';
+
+Under the hood Claude Tag runs an <Term id="agent-loop">agent loop</Term>: read the situation, pick an action, take it with a tool, observe the result, repeat until the task is done. There are three ways a task starts:
+
+- **You tag it.** The default. `@Claude` with a request; it breaks the work into steps and reports back. Teammates can steer mid-task just by replying in the thread — no restart needed.
+- **A routine fires.** A <Term id="routine">routine</Term> starts Claude automatically: on a schedule, on a repository event (like a new pull request), or across the many turns of one thread.
+- **Ambient mode.** If an admin enables <Term id="ambient">ambient mode</Term>, Claude watches its channels and speaks up on its own — surfacing relevant information and following up on threads that have gone quiet — without being tagged.
+
+## "Over hours or days" — what that really means
+
+Anthropic describes Claude working "autonomously over hours or days," and that is real. But it is achieved by **self-scheduled routines plus durable external state**, not one long-running process. The sandbox still comes and goes between steps; the *routine* is the thing that persists and resumes, and anything that must survive is written out to a branch, PR, or document.
+
+<Callout>
+Ambient mode is the highest-leverage and highest-risk setting, which is why it ships **off by default** and Anthropic recommends starting there. A reactive tool only reads what you hand it; an ambient one treats *everything* it reads as a possible instruction. Why that matters is the subject of [Governance &amp; security](/governance-and-security/).
+</Callout>

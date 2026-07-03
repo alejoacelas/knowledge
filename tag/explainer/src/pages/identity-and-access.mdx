@@ -1,0 +1,20 @@
+---
+layout: ../layouts/Wiki.astro
+title: "Identity & access"
+subtitle: "Claude acts as itself, and never holds your secrets."
+---
+
+import Term from '../components/Term.astro';
+import Callout from '../components/Callout.astro';
+
+How does an agent use your GitHub or your Google Drive without becoming a security hole? Claude Tag's answer is a specific access model, and it is one of the more carefully designed parts of the product.
+
+**It acts as its own identity.** In a channel, Claude operates under the organization's <Term id="agent-identity">Agent Identity</Term> — its own <Term id="service-account">service accounts</Term> (a Claude Slack app, a Claude GitHub App, per-tool accounts) rather than impersonating an employee. Every action is therefore attributable to Claude, not blurred into a person's activity. (Direct messages are the exception: a DM runs under your personal account.)
+
+**It never holds the credentials.** Secrets live in a separate store. The <Term id="agent-proxy">Agent Proxy</Term> attaches them to a request only at the network boundary — so neither the model nor the sandbox ever sees the token. A leaked prompt cannot leak a key the model was never given.
+
+**The network is closed by default.** Outbound traffic from the sandbox is <Term id="egress">default-deny</Term>: every destination is blocked until an admin adds it to an allowlist. Combined with the disposable sandbox, this is the main technical control against data exfiltration.
+
+<Callout>
+Notice the shape of the boundary: containment lives at the **identity and the network edge**, not in a human reviewing each command. That is a deliberate choice, and we come back to why in [Design principles](/design-principles/).
+</Callout>
