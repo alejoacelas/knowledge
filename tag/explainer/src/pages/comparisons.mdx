@@ -1,28 +1,31 @@
 ---
 layout: ../layouts/Wiki.astro
 title: "Tag vs Code vs Cowork"
-subtitle: "Same model, three very different bodies."
+subtitle: "Same model + agent loop; different body, memory, and containment primitive."
 ---
 
 import Term from '../components/Term.astro';
 import Callout from '../components/Callout.astro';
 
-Anthropic now ships three agents on the same underlying model and the same <Term id="agent-loop">agent loop</Term>. They differ in *where they run*, *what they remember*, and *who watches*.
+All three run the same model (reported: Opus 4.8) and the same <Term id="react">ReAct</Term> loop in a harness. The differences are architectural.
 
 <div class="table-wrap">
 
 | | Claude Code | Claude Cowork | Claude Tag |
 |---|---|---|---|
 | **Surface** | Terminal / IDE | Desktop app | Slack channel |
-| **Runs in** | A process on your machine | A VM on your machine | An <Term id="ephemeral">ephemeral</Term> <Term id="sandbox">sandbox</Term> in Anthropic's cloud |
-| **Persistent memory** | None — just local files you keep | The VM's environment | Yes — accumulating, channel/workspace-scoped, admin-governed |
-| **Who uses it** | One developer | One person | A whole team (<Term id="multiplayer">multiplayer</Term>) |
-| **Oversight** | You approve at the terminal | You supervise the VM | Async; steer by replying; audit after the fact |
+| **Execution locus** | Local **process** on your machine | Local **VM** (Apple Virtualization / Hyper-V) | **Cloud** ephemeral per-thread <Term id="sandbox">sandbox</Term> |
+| **Isolation primitive** | None by default (your shell) | Hypervisor boundary + mounted folders | Cloud sandbox + <Term id="agent-identity">Agent Identity</Term> + <Term id="egress">egress</Term> allowlist |
+| **Persistent memory** | None — hand-kept `CLAUDE.md`, single-user | The VM's environment | **Accumulating, channel/workspace-scoped, admin-governed** |
+| **Auth** | Your local creds / shell | Host keychain, kept on host | Service accounts + <Term id="agent-proxy">Agent Proxy</Term> injection |
+| **Users** | One developer | One person | A whole team (<Term id="multiplayer">multiplayer</Term>) |
+| **Oversight** | You approve at the terminal | You supervise the VM | Async; steer in-thread; **audit after the fact** |
+| **Containment bet** | Human reads the commands | Contain the *environment* | Contain *information* along identity lines |
 
 </div>
 
-## The sharpest contrast
+## The persistent-state answer, precisely
 
-It is with Claude Code, and it answers a question people often ask: **Claude Code has no persistent state.** Each session starts fresh, and any "memory" is just a `CLAUDE.md` file you maintain by hand, for yourself.
+**Claude Code has no persistent install/session state.** Each run starts cold; "memory" is a `CLAUDE.md` file you maintain by hand, for yourself, per repo. Nothing you install survives, nothing accumulates automatically.
 
-Claude Tag inverts that. Its memory is persistent, server-side, shared across a team, and governed by admins. And the unit it organizes around is not a repo or a person — it is **the channel**. That single difference is the reason Tag needs an entire governance layer that Code never did.
+**Claude Tag inverts every axis of that:** memory is persistent, **server-side**, **shared across a team**, and **admin-governed**, and its organizing unit is **the channel** — not a repo, not a person. That single inversion is why Tag needs an entire governance/identity layer that Code never required: durable shared state that reads untrusted input is a fundamentally larger blast radius than an ephemeral single-user terminal.

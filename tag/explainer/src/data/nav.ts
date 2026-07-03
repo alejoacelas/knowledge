@@ -5,15 +5,16 @@ export interface NavItem {
 }
 
 export const nav: NavItem[] = [
-  { href: '/', label: 'Start here' },
-  { href: '/where-it-runs/', label: 'Where it runs' },
+  { href: '/', label: 'Spec sheet' },
+  { href: '/architecture/', label: 'Architecture & execution' },
   { href: '/the-loop/', label: 'The working loop' },
   { href: '/memory/', label: 'Memory' },
   { href: '/identity-and-access/', label: 'Identity & access' },
-  { href: '/tools/', label: 'Tools & deliverables' },
+  { href: '/tools/', label: 'Tools, connectors & Slack surface' },
   { href: '/governance-and-security/', label: 'Governance & security' },
   { href: '/comparisons/', label: 'Tag vs Code vs Cowork' },
   { href: '/design-principles/', label: 'Design principles' },
+  { href: '/open-threads/', label: 'Open threads' },
   { href: '/glossary/', label: 'Glossary' },
 ];
 

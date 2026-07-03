@@ -1,22 +1,35 @@
 ---
 layout: ../layouts/Wiki.astro
 title: "The working loop"
-subtitle: "From a tag to a finished task — and when it acts on its own."
+subtitle: "Three triggers, routines as the durability primitive, steering mid-task."
 ---
 
 import Term from '../components/Term.astro';
 import Callout from '../components/Callout.astro';
 
-Under the hood Claude Tag runs an <Term id="agent-loop">agent loop</Term>: read the situation, pick an action, take it with a tool, observe the result, repeat until the task is done. There are three ways a task starts:
+## Triggers
 
-- **You tag it.** The default. `@Claude` with a request; it breaks the work into steps and reports back. Teammates can steer mid-task just by replying in the thread — no restart needed.
-- **A routine fires.** A <Term id="routine">routine</Term> starts Claude automatically: on a schedule, on a repository event (like a new pull request), or across the many turns of one thread.
-- **Ambient mode.** If an admin enables <Term id="ambient">ambient mode</Term>, Claude watches its channels and speaks up on its own — surfacing relevant information and following up on threads that have gone quiet — without being tagged.
+| Trigger | Mechanism |
+|---|---|
+| **@-mention** | Default. Decomposes the request into steps, runs each with connected tools, posts back. Baseline mode. |
+| **Routine** | Fires without a live turn: on a **schedule**, on a **repository event** (e.g. new PR), or as **multi-turn** work continuing across one thread. |
+| **Ambient** | Admin-gated, off by default. Proactively surfaces relevant info across its channels/tools and chases stalled threads, **unprompted**. |
 
-## "Over hours or days" — what that really means
+Teammates **steer mid-task by replying in-thread** — no restart, the running loop absorbs the new instruction. Config changes don't, though: the thread's tools/connectors are locked at step 2 of its lifecycle.
 
-Anthropic describes Claude working "autonomously over hours or days," and that is real. But it is achieved by **self-scheduled routines plus durable external state**, not one long-running process. The sandbox still comes and goes between steps; the *routine* is the thing that persists and resumes, and anything that must survive is written out to a branch, PR, or document.
+## "Autonomously over hours or days" — decoded
 
-<Callout>
-Ambient mode is the highest-leverage and highest-risk setting, which is why it ships **off by default** and Anthropic recommends starting there. A reactive tool only reads what you hand it; an ambient one treats *everything* it reads as a possible instruction. Why that matters is the subject of [Governance &amp; security](/governance-and-security/).
+Anthropic's phrase is real but it is **not one long-lived process**. It's:
+
+- **self-scheduled <Term id="routine">routines</Term>** (the persistent trigger), plus
+- **durable external state** — branches, PRs, docs — that survives each <Term id="sandbox">sandbox</Term> teardown.
+
+The routine persists and resumes; the compute is rebuilt per reply. So the correct model is *a scheduler over ephemeral executions writing to durable stores*, not *a daemon running for days*. Budget behavior: over-cap work is **declined, not silently truncated**.
+
+<Callout type="unknown">
+The scheduler's internals — retry/resume semantics, how routine state and in-progress context survive across sandbox rebuilds, any max duration — are undisclosed.
 </Callout>
+
+## Why ambient is the pivotal setting
+
+A reactive tool only ingests what you hand it. An <Term id="ambient">ambient</Term> one ingests **everything in its channels as candidate instructions** — which is exactly the <Term id="prompt-injection">prompt-injection</Term> surface. That's why it ships off and Anthropic recommends starting there; the security consequences are on [Governance & security](/governance-and-security/).

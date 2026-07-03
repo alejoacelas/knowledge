@@ -1,29 +1,34 @@
 ---
 layout: ../layouts/Wiki.astro
 title: "Governance & security"
-subtitle: "Oversight by observability — and the one hard problem."
+subtitle: "The control planes, the injection surface, and the detection gap."
 ---
 
 import Term from '../components/Term.astro';
 import Callout from '../components/Callout.astro';
 
-Claude Tag is built to be run by an IT admin, and its controls reflect that.
+## Control planes (official)
 
-## The control surfaces
+Enforcement is at the **identity/channel boundary**, not post-hoc content filtering:
 
-- **Scoped identities** per function, each with isolated tools, memory, and budget.
-- **Spend caps** at both the org and channel level — over-budget work is declined, not silently truncated.
-- **An audit console** logging every task, memory write, and network call, each tagged with the person who asked. Actions also appear in each connected system's own logs.
-- **Admin-gated setup** — only Owners configure it, and migrating from the old app is itself an opt-in decision.
+- **Scoped identities** per function (eng / sales / legal / HR), each with isolated tools, memory, budget.
+- **<Term id="agent-proxy">Agent Proxy</Term>** credential model + **<Term id="egress">default-deny egress</Term>** allowlist.
+- **Deny-by-default private channels** — read/pulled only on explicit grant; private content never surfaces to the workspace.
+- **Dual-level <Term id="spend-cap">spend caps</Term>** (org + channel) with throttling; over-budget work declined.
+- **Audit console** — every task, memory write, and network call, each **tagged with the requesting user**; plus dual-sided logging in each connected system.
+- **Owner / Primary-Owner-only** configuration; migration is itself an admin opt-in.
 
-The philosophy is **oversight by observability**: rather than gating each autonomous action behind a human click, the system makes actions *bounded* (spend caps) and *fully traceable* (audit) after the fact.
+**Tier split (inferred from general plan tiering):** Enterprise adds <Term id="scim">SCIM</Term>, custom roles, Compliance API, custom retention, IP allowlisting, HIPAA options. No official doc enumerates Tag-specific Team-vs-Enterprise differences.
 
-## The one hard problem: prompt injection
+The philosophy is **oversight by observability**: bound actions (caps) + make them traceable (audit) rather than gate each one behind a human click.
 
-Because Claude reads channel content and can act on it, any message is a potential instruction. A channel member — or an outside message quoted into a channel — can try to redirect it. This is <Term id="prompt-injection">prompt injection</Term>, and <Term id="ambient">ambient mode</Term> widens it: everything Claude reads becomes a candidate command.
+## The injection surface (the one hard problem)
 
-The defenses are the closed network (<Term id="egress">default-deny egress</Term>) and the disposable <Term id="sandbox">sandbox</Term>, which limit what a hijacked session can *do*. But there is a structural gap: an injected session can look **identical in the logs** to a legitimate one, because the difference is in intent, not mechanics. Post-hoc audit does not cleanly catch it — which is the real reason ambient mode ships off.
+Claude reads channel content and can act on it, so **any message is a candidate instruction** — a member, or an outside message quoted into a channel, can attempt redirection. <Term id="ambient">Ambient mode</Term> maximizes this: everything it reads is a potential command.
+
+- **Demonstrated class:** indirect <Term id="prompt-injection">prompt injection</Term> → <Term id="exfiltration">exfiltration</Term> is well-established across Claude products (Oasis "Claudy Day", Code Interpreter exfil research). A Slack-MCP injection demo is attributed to **Mitiga** (reported, not independently verified). **No confirmed CVE or Anthropic advisory specific to Tag** was found.
+- **Preventive controls:** default-deny egress + disposable sandbox bound *what a hijacked session can do*, not whether it's hijacked.
 
 <Callout type="unknown">
-No confirmed public exploit or advisory specific to Claude Tag was found; a Slack-related injection demonstration is reported but not independently verified. The general risk *class*, however, is well established across AI agents that read untrusted content and can act.
+**The structural gap:** a session executing an injected instruction can be **byte-identical in the audit log** to a legitimate one — the deviation is semantic (what it was told to do), not mechanical. So audit alone won't reliably surface a successful injection, and the primary control on proactive actions is **post-hoc audit, not pre-action approval**. That asymmetry is the real reason ambient ships off.
 </Callout>
