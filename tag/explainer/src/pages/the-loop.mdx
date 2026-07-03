@@ -6,8 +6,9 @@ subtitle: "Three triggers, routines as the durability primitive, steering mid-ta
 
 import Term from '../components/Term.astro';
 import Callout from '../components/Callout.astro';
+import Src from '../components/Src.astro';
 
-## Triggers
+## Triggers <Src src="howItWorks"/>
 
 | Trigger | Mechanism |
 |---|---|
@@ -19,12 +20,12 @@ Teammates **steer mid-task by replying in-thread** — no restart, the running l
 
 ## "Autonomously over hours or days" — decoded
 
-Anthropic's phrase is real but it is **not one long-lived process**. It's:
+Anthropic's phrase <Src src="announcement"/> is real but it is **not one long-lived process**. It's:
 
 - **self-scheduled <Term id="routine">routines</Term>** (the persistent trigger), plus
 - **durable external state** — branches, PRs, docs — that survives each <Term id="sandbox">sandbox</Term> teardown.
 
-The routine persists and resumes; the compute is rebuilt per reply. So the correct model is *a scheduler over ephemeral executions writing to durable stores*, not *a daemon running for days*. Budget behavior: over-cap work is **declined, not silently truncated**.
+The routine persists and resumes; the compute is rebuilt per reply. So the correct model is *a scheduler over ephemeral executions writing to durable stores*, not *a daemon running for days*. Budget behavior: over-cap work is **declined, not silently truncated** <Src src="support"/>.
 
 <Callout type="unknown">
 The scheduler's internals — retry/resume semantics, how routine state and in-progress context survive across sandbox rebuilds, any max duration — are undisclosed.
@@ -32,4 +33,4 @@ The scheduler's internals — retry/resume semantics, how routine state and in-p
 
 ## Why ambient is the pivotal setting
 
-A reactive tool only ingests what you hand it. An <Term id="ambient">ambient</Term> one ingests **everything in its channels as candidate instructions** — which is exactly the <Term id="prompt-injection">prompt-injection</Term> surface. That's why it ships off and Anthropic recommends starting there; the security consequences are on [Governance & security](/governance-and-security/).
+A reactive tool only ingests what you hand it. An <Term id="ambient">ambient</Term> one ingests **everything in its channels as candidate instructions** — which is exactly the <Term id="prompt-injection">prompt-injection</Term> surface. That's why it ships off and Anthropic recommends starting there <Src src="techtimes"/>; the security consequences are on [Governance & security](/governance-and-security/).

@@ -6,8 +6,9 @@ subtitle: "Same model + agent loop; different body, memory, and containment prim
 
 import Term from '../components/Term.astro';
 import Callout from '../components/Callout.astro';
+import Src from '../components/Src.astro';
 
-All three run the same model (reported: Opus 4.8) and the same <Term id="react">ReAct</Term> loop in a harness. The differences are architectural.
+All three run the same model (reported: Opus 4.8 <Src src="agentconn"/>) and the same <Term id="react">ReAct</Term> loop in a harness. The differences are architectural.
 
 <div class="table-wrap">
 
@@ -28,4 +29,4 @@ All three run the same model (reported: Opus 4.8) and the same <Term id="react">
 
 **Claude Code has no persistent install/session state.** Each run starts cold; "memory" is a `CLAUDE.md` file you maintain by hand, for yourself, per repo. Nothing you install survives, nothing accumulates automatically.
 
-**Claude Tag inverts every axis of that:** memory is persistent, **server-side**, **shared across a team**, and **admin-governed**, and its organizing unit is **the channel** — not a repo, not a person. That single inversion is why Tag needs an entire governance/identity layer that Code never required: durable shared state that reads untrusted input is a fundamentally larger blast radius than an ephemeral single-user terminal.
+**Claude Tag inverts every axis of that:** memory is persistent, **server-side**, **shared across a team**, and **admin-governed** <Src src="support"/>, and its organizing unit is **the channel** — not a repo, not a person. That single inversion is why Tag needs an entire governance/identity layer that Code never required: durable shared state that reads untrusted input is a fundamentally larger blast radius than an ephemeral single-user terminal.

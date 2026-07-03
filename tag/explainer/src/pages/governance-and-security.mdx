@@ -6,15 +6,16 @@ subtitle: "The control planes, the injection surface, and the detection gap."
 
 import Term from '../components/Term.astro';
 import Callout from '../components/Callout.astro';
+import Src from '../components/Src.astro';
 
-## Control planes (official)
+## Control planes
 
-Enforcement is at the **identity/channel boundary**, not post-hoc content filtering:
+Enforcement is at the **identity/channel boundary**, not post-hoc content filtering <Src src="identityBlog"/>:
 
 - **Scoped identities** per function (eng / sales / legal / HR), each with isolated tools, memory, budget.
 - **<Term id="agent-proxy">Agent Proxy</Term>** credential model + **<Term id="egress">default-deny egress</Term>** allowlist.
-- **Deny-by-default private channels** — read/pulled only on explicit grant; private content never surfaces to the workspace.
-- **Dual-level <Term id="spend-cap">spend caps</Term>** (org + channel) with throttling; over-budget work declined.
+- **Deny-by-default private channels** — read/pulled only on explicit grant; private content never surfaces to the workspace <Src src="restrictAccess"/>.
+- **Dual-level <Term id="spend-cap">spend caps</Term>** (org + channel) with throttling; over-budget work declined <Src src="support"/>.
 - **Audit console** — every task, memory write, and network call, each **tagged with the requesting user**; plus dual-sided logging in each connected system.
 - **Owner / Primary-Owner-only** configuration; migration is itself an admin opt-in.
 
@@ -24,9 +25,9 @@ The philosophy is **oversight by observability**: bound actions (caps) + make th
 
 ## The injection surface (the one hard problem)
 
-Claude reads channel content and can act on it, so **any message is a candidate instruction** — a member, or an outside message quoted into a channel, can attempt redirection. <Term id="ambient">Ambient mode</Term> maximizes this: everything it reads is a potential command.
+Claude reads channel content and can act on it, so **any message is a candidate instruction** — a member, or an outside message quoted into a channel, can attempt redirection. <Term id="ambient">Ambient mode</Term> maximizes this: everything it reads is a potential command; the "always-on, reads-everything" posture is exactly what critics flag <Src src="theregister"/>.
 
-- **Demonstrated class:** indirect <Term id="prompt-injection">prompt injection</Term> → <Term id="exfiltration">exfiltration</Term> is well-established across Claude products (Oasis "Claudy Day", Code Interpreter exfil research). A Slack-MCP injection demo is attributed to **Mitiga** (reported, not independently verified). **No confirmed CVE or Anthropic advisory specific to Tag** was found.
+- **Demonstrated class:** indirect <Term id="prompt-injection">prompt injection</Term> → <Term id="exfiltration">exfiltration</Term> is well-established across Claude products (Oasis "Claudy Day"; Code Interpreter exfil research). A Slack-MCP injection demo is attributed to **Mitiga** — reported, not independently verified, and without a captured primary URL. **No confirmed CVE or Anthropic advisory specific to Tag** was found.
 - **Preventive controls:** default-deny egress + disposable sandbox bound *what a hijacked session can do*, not whether it's hijacked.
 
 <Callout type="unknown">

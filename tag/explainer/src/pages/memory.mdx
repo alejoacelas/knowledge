@@ -6,10 +6,11 @@ subtitle: "The scoping matrix, the governance surface, and the undisclosed store
 
 import Term from '../components/Term.astro';
 import Callout from '../components/Callout.astro';
+import Src from '../components/Src.astro';
 
-Persistent, server-side, accumulating context per channel/workspace — retained, not discarded after each task. It records who owns what, active projects, terminology, decisions. The only hard question is **scope**, and it has an exact answer.
+Persistent, server-side, accumulating context per channel/workspace — retained, not discarded after each task <Src src="support"/>. It records who owns what, active projects, terminology, decisions. The only hard question is **scope**, and it has an exact answer.
 
-## Scoping matrix (official)
+## Scoping matrix <Src src="memoryDoc"/>
 
 <div class="table-wrap">
 
@@ -24,9 +25,9 @@ Persistent, server-side, accumulating context per channel/workspace — retained
 
 So "sharing across channels" is **automatic within a workspace/identity for public channels**, read-only-inbound for private, and **walled between admin-drawn identities**. The flat claim you'll see — *"no memory across channels"* — describes only the identity/DM walls; it coexists with automatic public-channel sharing.
 
-**"Shared enterprise memory" is headline language, not Anthropic's.** There is no org-wide pooled brain: scoping statements ("a model set up for sales work won't pass on memories to one set up for engineering") rule it out. "Shared" is true only as (a) <Term id="multiplayer">multiplayer</Term> and (b) workspace-wide-for-public.
+**"Shared enterprise memory" is headline language, not Anthropic's.** There is no org-wide pooled brain: scoping statements ("a model set up for sales work won't pass on memories to one set up for engineering" <Src src="announcement"/>) rule it out. "Shared" is true only as (a) <Term id="multiplayer">multiplayer</Term> and (b) workspace-wide-for-public.
 
-## Governance surface (official)
+## Governance surface <Src src="support"/>
 
 - Admins **view / edit / delete** memory — **Organization settings → Claude Tag → Audit**.
 - Every **memory write** is logged in the audit console, user-attributed.
@@ -36,11 +37,11 @@ So "sharing across channels" is **automatic within a workspace/identity for publ
 
 The two inspectable self-hosted agents bracket the design space, and both store memory as **curated human-readable text**, not opaque vectors:
 
-- **Hermes Agent** (Nous) — memory is per-user and **global across all channels** (token-capped `MEMORY.md`/`USER.md` injected at session start + SQLite/FTS5 recall). The unified end.
-- **OpenClaw** — session key `workspace:channel:userId` **specifically to prevent cross-context leaks**. The hard-isolation end.
+- **[Hermes Agent](https://github.com/nousresearch/hermes-agent)** (Nous) — memory is per-user and **global across all channels** (token-capped `MEMORY.md`/`USER.md` injected at session start + SQLite/FTS5 recall). The unified end.
+- **[OpenClaw](https://github.com/openclaw/openclaw)** — session key `workspace:channel:userId` **specifically to prevent cross-context leaks**. The hard-isolation end.
 
 Tag sits **between them**: unified within a workspace/identity (Hermes-like for public), hard-walled across identities (OpenClaw-like) — the extra governance layer an enterprise product bolts onto unified identity.
 
 <Callout type="unknown">
-**The store itself is undisclosed.** No schema, index type, or retrieval method is public — vector DB, knowledge graph, and "per-thread sandbox memory" are all speculation (WindowsForum: internals "remain unknown"). Whether cross-channel access **copies** memory or **retrieves on demand** is explicitly unspecified (TechCrunch). The Hermes/OpenClaw prior — curated text injected into context — is a reasonable bet, **not** confirmation.
+**The store itself is undisclosed.** No schema, index type, or retrieval method is public — vector DB, knowledge graph, and "per-thread sandbox memory" are all speculation ([WindowsForum](https://windowsforum.com/threads/claude-tag-beta-persistent-slack-ai-agent-enterprise-memory-and-governance.429887/) <Src src="windowsforum"/>: internals "remain unknown"). Whether cross-channel access **copies** memory or **retrieves on demand** is explicitly unspecified ([TechCrunch](https://techcrunch.com/2026/06/23/anthropics-claude-tag-is-learning-your-company-one-slack-message-at-a-time/) <Src src="techcrunch"/>). The Hermes/OpenClaw prior — curated text injected into context — is a reasonable bet, **not** confirmation.
 </Callout>

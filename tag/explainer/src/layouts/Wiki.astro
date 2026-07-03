@@ -93,6 +93,48 @@ const next = idx >= 0 && idx < nav.length - 1 ? nav[idx + 1] : null;
       const btn = document.getElementById('menu-toggle');
       const sb = document.getElementById('sidebar');
       btn?.addEventListener('click', () => sb?.classList.toggle('open'));
+
+      // Term tooltips: JS-driven show/hide + viewport-clamped placement.
+      // position:fixed means no scrollable ancestor clips them, and a short
+      // hide delay lets you move into the card to click its source link.
+      const MARGIN = 12,
+        GAP = 8;
+      let hideTimer = null;
+      function position(term, tip) {
+        tip.style.maxWidth = Math.min(320, window.innerWidth - 2 * MARGIN) + 'px';
+        const tr = term.getBoundingClientRect();
+        const tw = tip.offsetWidth,
+          th = tip.offsetHeight;
+        let left = Math.min(tr.left, window.innerWidth - MARGIN - tw);
+        left = Math.max(MARGIN, left);
+        let top = tr.bottom + GAP;
+        if (top + th > window.innerHeight - MARGIN) top = tr.top - th - GAP;
+        tip.style.left = left + 'px';
+        tip.style.top = top + 'px';
+      }
+      function show(term) {
+        const tip = term.querySelector('.tooltip');
+        if (!tip) return;
+        clearTimeout(hideTimer);
+        tip.classList.add('show');
+        position(term, tip);
+      }
+      function hide(term) {
+        term.querySelector('.tooltip')?.classList.remove('show');
+      }
+      document.querySelectorAll('.term').forEach((term) => {
+        const tip = term.querySelector('.tooltip');
+        term.addEventListener('mouseenter', () => show(term));
+        term.addEventListener('mouseleave', () => {
+          hideTimer = setTimeout(() => hide(term), 160);
+        });
+        term.addEventListener('focusin', () => show(term));
+        term.addEventListener('focusout', (e) => {
+          if (!term.contains(e.relatedTarget)) hide(term);
+        });
+        tip?.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+        tip?.addEventListener('mouseleave', () => hide(term));
+      });
     </script>
 
     <style is:global>
@@ -104,6 +146,8 @@ const next = idx >= 0 && idx < nav.length - 1 ? nav[idx + 1] : null;
         --rule: #e6ddd0;
         --accent: #c2603d;
         --accent-soft: #e9c9ba;
+        --ok: #3f7d54;
+        --warn: #a9722a;
         --code-bg: #efe7db;
         --maxw: 44rem;
         --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua',
@@ -121,6 +165,8 @@ const next = idx >= 0 && idx < nav.length - 1 ? nav[idx + 1] : null;
           --rule: #322b23;
           --accent: #e0906e;
           --accent-soft: #6a4433;
+          --ok: #7bbd90;
+          --warn: #d8a35a;
           --code-bg: #262019;
         }
       }
@@ -297,17 +343,22 @@ const next = idx >= 0 && idx < nav.length - 1 ? nav[idx + 1] : null;
       .prose tbody tr:hover { background: rgba(0, 0, 0, 0.02); }
       .prose td:first-child { font-weight: 600; color: var(--ink); }
 
-      /* Term tooltip */
+      /* Term tooltip — position:fixed + JS placement so no ancestor overflow
+         (e.g. a scrollable table) can clip it, and the card is hoverable. */
       .term {
-        position: relative;
         border-bottom: 1.5px dotted var(--accent);
         cursor: help;
         outline: none;
       }
-      .term > .tooltip {
-        position: absolute;
+      .term:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+      .tooltip {
+        position: fixed;
         left: 0;
-        top: calc(100% + 0.55rem);
+        top: 0;
         z-index: 60;
         width: max-content;
         max-width: 20rem;
@@ -326,19 +377,7 @@ const next = idx >= 0 && idx < nav.length - 1 ? nav[idx + 1] : null;
         transition: opacity 0.13s ease, transform 0.13s ease;
         pointer-events: none;
       }
-      .term > .tooltip::before {
-        content: '';
-        position: absolute;
-        left: 1.1rem;
-        top: -5px;
-        width: 10px;
-        height: 10px;
-        background: var(--ink);
-        transform: rotate(45deg);
-      }
-      .term:hover > .tooltip,
-      .term:focus > .tooltip,
-      .term:focus-within > .tooltip {
+      .tooltip.show {
         opacity: 1;
         visibility: visible;
         transform: translateY(0);
@@ -353,13 +392,42 @@ const next = idx >= 0 && idx < nav.length - 1 ? nav[idx + 1] : null;
       @media (prefers-color-scheme: dark) {
         .tooltip-term { color: var(--paper); }
       }
-      .tooltip-more {
-        display: inline-block;
-        margin-top: 0.45rem;
-        font-size: 0.76rem;
-        color: var(--accent);
-        text-decoration: none;
+      .tooltip-foot {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 0.9rem;
+        align-items: center;
+        margin-top: 0.55rem;
+        padding-top: 0.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
       }
+      .tooltip-src,
+      .tooltip-more {
+        font-size: 0.75rem;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .tooltip-more { color: var(--accent); }
+      .tooltip-src.src-official { color: #8fd0a3; }
+      .tooltip-src.src-reported { color: #e2b06a; }
+      .tooltip-src:hover,
+      .tooltip-more:hover { text-decoration: underline; }
+
+      /* Inline source tag (the (official)/(reported) links) */
+      .src {
+        font-family: var(--sans);
+        font-size: 0.74em;
+        font-weight: 500;
+        font-style: normal;
+        white-space: nowrap;
+        text-decoration: none;
+        vertical-align: baseline;
+      }
+      .src.src-official { color: var(--ok); }
+      .src.src-reported { color: var(--warn); }
+      .src:hover { text-decoration: underline; }
+      .src .src-ext { font-size: 0.85em; opacity: 0.7; }
+      td .src, th .src { font-size: 0.82em; }
 
       /* Callouts */
       .callout {
