@@ -48,9 +48,19 @@ tells you which *part* of success the pattern is attached to. So a pass names it
 cut(s) explicitly and, where classes diverge, shows the divergence rather than
 averaging it away.
 
+## Defining a class by phenotype, not label
+
+When the class is a condition or trait with no clean roster (formal diagnosis is
+absent, speculative, or under-applied to the functional cases), define membership by
+a **signature** — a weighted list of markers — and score each candidate's *match*
+by confidence rather than asserting a binary. See `bipolar-ii/reference-class.md`
+for a worked example built from a personal symptom profile.
+
 ## Classes referenced so far
 *(grows as passes reuse cuts)*
 - `high-impact / all` — the spine, sign not filtered (includes contested giants).
 - `high-impact / confidently-positive` — the strict "successful utilitarian" cut.
 - `thinkers / all-time` — impact through ideas (Mill, and the canonical philosophers).
 - `living / under-40` — currently-alive near-peers.
+- `bipolar-phenotype` — matched by signature, not diagnosis; outcome measured in
+  impact, not stability (`bipolar-ii/reference-class.md`).
