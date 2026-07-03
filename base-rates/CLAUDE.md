@@ -27,8 +27,5 @@ Method:
 
 ## Layout
 - One folder per question (`children/`, `bipolar-ii/`) — each holds the current
-  base-rate pass and the working notes for that question. A pass is: the
-  decision, the reference class chosen for it, the rate that class shows, and
-  what it implies.
-- `upcoming/` — plans for turning a quick pass into a full-fledged
-  investigation, parked until I pick one up.
+  base-rate pass for that question. A pass is: the decision, the reference class
+  chosen for it, the rate that class shows, and what it implies.
