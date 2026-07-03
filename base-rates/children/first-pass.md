@@ -4,69 +4,98 @@
 
 | | |
 |---|---|
-| **Question** | Whether to have children (as a man), and if so, when. |
-| **Reference class** | Men "successful by utilitarian lights" — large, confidently-positive impact, weighted toward *enablers* of others. Exact criteria still being defined (§ Reference class). |
-| **Whether** | Near-universal in the class. **82%** overall → **~100%** once you restrict to men past the decision and/or confidently-positive sign. |
-| **When** | Wide. First child median **~35**, range **22–48**, middle half ~29–41. Mostly a secular trend, not a strategy. |
-| **Why we can answer despite an unsettled class** | The "whether = yes" holds across *every* way we've drawn the class, from strict to loose — so the sign-vs-size question below barely moves this result. |
-| **Data** | One hand-curated table of 29 such men from biographical sources, compiled July 2026; n=28 with a verifiable answer. (Its thinness is the weakest link — see Curation.) |
+| **Question** | Whether to have children (as a man), and when. |
+| **Classes used** | `high-impact/all` + `/confidently-positive` (builders, enablers, philanthropists) vs. `thinkers/all-time` (impact through ideas). Compounding-career spine; sign not gated, so Musk is in. See `../reference-classes.md`. |
+| **Whether** | **The two classes point opposite ways.** Builders/enablers: **~82–100% have children.** Great thinkers: **~67–75% childless** (near-universal among pre-1850 philosophers). Same "success," mirror-image decision. |
+| **When** | Wide and era-driven. First child median ~35 (range 22–48); historic figures early-20s, modern ones late-30s/40s. |
+| **The actionable edge** | The answer hinges on *which class you're really in*, not on one base rate — and the two classes you sit between, enabler and thinker, are the two that disagree most. |
+| **Data** | Two hand-curated tables (29 builders/enablers, 36 thinkers) from biographical sources, July 2026. |
 
-## The statistics
+## The statistics — one decision, two classes, opposite answers
 
-**Whether — and how stable it is as you redraw the class:**
+**Builders / enablers / philanthropists** (`high-impact/all`): 23/28 = **82%** have
+children; restrict to those past the decision, or to confidently-positive sign, and
+it rises to **~100%**. The childless few are almost all just young — Patrick & John
+Collison, Buterin, MacAskill (the `living/under-40` cut, still deciding).
 
-| Class drawn as… | Rate |
-|---|---|
-| All 28 (any high-impact enabler, verifiable) | 23/28 = **82%** |
-| …counting Cowen's stepdaughter as raising a child | 24/28 = **86%** |
-| Restricted to men born before ~1975 (past the decision) | **~100%** (all but Cowen, who raised a stepchild) |
-| Restricted to the most-confidently-positive-sign names* | **~100%** |
+**Great thinkers** (`thinkers/all-time`): 24/36 = **67%** never fathered a child
+(**75%** left no surviving line); among pre-1850 canonical philosophers it's
+**~80–90%**. Newton, Locke, Hume, Kant, Smith, Leibniz, Spinoza, Pascal, Bentham,
+Nietzsche, Kierkegaard, Wittgenstein — all childless. Mill, the utilitarian
+himself, married at 44 and had none.
 
-\* Borlaug, Salk, Shannon, Berners-Lee, Torvalds, van Rossum, Yunus, Khan, Feeney, Karnofsky, Gates-as-philanthropist.
+That's a **~4–5× swing in childlessness between two classes both unambiguously
+"successful."** The contrast is the finding.
 
-The childless cases are almost entirely an **age artifact** — 4 of 5 (John Collison,
-Buterin, Patrick Collison, MacAskill) are simply young enough that the decision is
-still open. The number tightening *upward* as you purify the class is the key
-robustness fact: this answer does not depend on resolving sign-vs-size.
+## What the contrast means
 
-**When:** median ~35, range 22–48. Most of the spread is a secular shift —
-early-20s for pre-1940 births (Buffett 22, Munger ~22) → late-30s/40s for modern
-figures (Gates 40, Altman 39, van Rossum 45, Graham ~48) — not a chosen strategy.
+- **The pattern attaches to *how* you have impact, not to impact itself.**
+  Building/enabling at scale co-occurs with family; the life of pure ideas trades
+  against it. "Do successful people have kids?" has no answer until you say *which
+  kind* — and you sit between the two cuts that most disagree.
+- **But the thinker gap is partly a cohort artifact, not pure devotion.** The
+  childless cluster is concentrated in 1600–1850, when an independent scholar
+  without a chair or inheritance often couldn't afford to marry (Spinoza ground
+  lenses; Hume and Kant lived frugally). Modern thinkers with institutional careers
+  mostly *did* have children — Russell, Rawls, Einstein, Marx, Darwin. Strip the
+  era confound and the honest residue is a real, self-attested **devotion** effect
+  for the most monastic figures (Kierkegaard broke his engagement "for the work";
+  Newton, Kant, Tesla built celibate lives around study), on top of **selection**
+  into a solitary vocation. For a modern person with a stable career, the thinker
+  discount is milder than the raw 67–75% looks.
+- **Sign barely matters here.** Keeping contested giants in (Musk) or filtering to
+  confidently-positive only moves the builder rate by a rounding error — the
+  "whether = yes" for builders survives either way.
 
-## Reference class — the part still being defined
+## How people in the class actually approached it
 
-The rate is robust; *which people belong in the class* is doing the real work, and
-the hard axis is **sign vs. size** — how to weigh the scale of someone's impact
-against our confidence its sign is positive. We're deliberately not hard-coding a
-rule; we'll build it from individual cases (see the open thread I'm bringing you).
-What this table provisionally assumes:
+The base rate gives *whether*; these are the *hows* — three strategies and a warning.
 
-- **Impact ≈ scale × confidence-of-positive-sign.** Contested-sign giants (Musk,
-  Bezos, Altman, Buterin, Andreessen) are asterisked and droppable — dropping them
-  *raises* the rate, so this pass doesn't hinge on them.
-- **Mechanism:** weighted toward *enablers* (people who multiply others), the
-  closest class to me — but the broad "successful utilitarians" class is the
-  reusable object we're really after.
-- **Curation:** hand-picked. This is the weakest link — it risks selecting the
-  people we already had in mind. The upgrade is anchoring to external
-  impact/philanthropy/history lists and stress-testing who we left out.
+**Have them young, then pay or integrate.** Buffett had three by his mid-20s and
+was, by his own family's account, absent — "It was preventable. It was definitely
+95% my fault," he said of the marriage it cost, decades later. Darwin married at 29,
+had ten, but ran his science *from* a full house at Down rather than absenting
+himself — the coexistence version of the same early start. (He drafted a literal
+"Marry / Not Marry" ledger — "better than a dog anyhow" under Marry — before
+concluding "Marry — Marry — Marry Q.E.D.")
+
+**Delay for the work, then wish you hadn't waited.** Gates (first child at 40) and
+Graham (~48) both worked obsessively first, and both recant it. Gates: "Don't wait
+as long as I did." Graham: "the most freedom I had before kids, I never used. I paid
+for it in loneliness, but I never used it." This is the cut closest to a modern
+high-output man's *default* — and both exemplars flag the default as erring *too
+late*.
+
+**Pronatalist conviction.** Musk treats birthrate collapse as a bigger civilizational
+risk than climate change and urges high-ability people especially to reproduce (~14
+children, decoupled from any single household). Altman is the softer, AI-inflected
+version: fatherhood "rewired all my priorities."
+
+**The warning the analytic cases share.** The men who reasoned hardest beforehand
+report the reasoning *mispredicted the experience*. Graham dreaded kids, then: "It
+was like someone flipped a switch." Altman: "a neurochemical change… it happened so
+fast." Darwin's cold pros/cons gave way to "one gets, as one grows older, to care
+more for them than for anything in this world." An analytic base-rate frame should
+hold this humbly — the decision's inputs may not survive contact with the outcome.
+(Off the record: Cowen — stepfather, writes on demographics, silent on his own
+choice; Collison — married 2022, no known kids, no stated view. The two most
+intellectually adjacent to the question say least about their own answer.)
 
 ## Caveats that bite (why "what they did" ≠ "what you should do")
 
-- **Survivorship.** A hand-picked winner pool shows a correlation inside survivors,
-  not that children caused — or didn't cost — impact.
-- **The male window misleads the couple's window.** These men's long fertility lets
-  "median ~35, common into the 40s" look safe. In a *partnered* decision the
-  binding constraint is usually the woman's fertility, far tighter. This is the one
-  place the base rate could actively mislead — don't read the male age distribution
-  as the couple's feasible frontier.
-- **Resources decouple their timing from yours** — staff, money, surrogacy, IVF
-  widen their option set beyond a typical frontier.
+- **Survivorship** — both tables are winner pools: correlation inside survivors, not
+  proof kids helped or cost impact.
+- **The male window misleads the couple's window** — "median ~35, common into the
+  40s" is a *male* number; in a partnered decision the binding constraint is usually
+  the woman's fertility, far tighter. The delay exemplars (Gates 40, Graham 48) had
+  resources — surrogacy, younger partners — a typical frontier lacks. This is the
+  one place the base rate can actively mislead.
+- **Era confounds both** the timing (secular rise in age-at-first-child) and the
+  thinker gap (above).
 
-## Raw pull (the table this rests on)
+## Raw pull A — builders / enablers / philanthropists
 
-Compiled July 2026. Child birth years are frequently private; "~" ages are
-estimates anchored to marriage years or secondary reports.
+Compiled July 2026. "~" ages are estimates anchored to marriage years.
 
 | Person | Born | Class of impact | Kids? | # | Age at 1st |
 |--------|------|-----------------|-------|---|-----------|
@@ -102,9 +131,56 @@ estimates anchored to marriage years or secondary reports.
 
 \* Net-impact sign more contested; dropping these *raises* the childbearing rate.
 
-**Two exemplar corrections worth carrying:**
-- **Patrick Collison** married Silvana Konermann in **2022** (2019 was the
-  engagement), **no children as of 2026** — at 37, still well inside the window.
-- **Tyler Cowen** has **one stepdaughter, no biological children** (confirmed on
-  his own GMU page). The circulating "biological daughter Yana" claim is a
-  hallucinated AI-wiki error — false. No on-record quote gives his *reason*.
+**Two exemplar corrections:** Patrick Collison married in **2022** (2019 was the
+engagement), no children as of 2026. Tyler Cowen has **one stepdaughter, no
+biological children** (his own GMU page); the "biological daughter Yana" claim
+online is a hallucinated AI-wiki error.
+
+## Raw pull B — great thinkers (impact through ideas)
+
+"Childless" below = fathered no biological child who survived. ✱ fathered a child
+who died young (still no surviving line).
+
+| Thinker | Born | Field | Children |
+|---------|------|-------|----------|
+| Plato | c.428 BC | Philosophy | None |
+| Aristotle | 384 BC | Philosophy | 2 |
+| Hobbes | 1588 | Philosophy | None |
+| Descartes | 1596 | Phil./math | ✱ 1 (d. age 5) |
+| Pascal | 1623 | Math/phil | None |
+| Spinoza | 1632 | Philosophy | None |
+| Locke | 1632 | Philosophy | None |
+| Newton | 1642 | Physics/math | None |
+| Leibniz | 1646 | Math/phil | None |
+| Voltaire | 1694 | Philosophy | None |
+| Hume | 1711 | Philosophy | None |
+| Rousseau | 1712 | Philosophy | 5 (all to foundling hospital) |
+| Adam Smith | 1723 | Econ/phil | None |
+| Kant | 1724 | Philosophy | None |
+| Bentham | 1748 | Philosophy | None |
+| Hegel | 1770 | Philosophy | 3 |
+| Beethoven | 1770 | Music | None |
+| Schopenhauer | 1788 | Philosophy | ✱ 1 (d. infancy) |
+| Faraday | 1791 | Physics/chem | None |
+| **J.S. Mill** | 1806 | Philosophy | None (married at 44) |
+| Darwin | 1809 | Biology | 10 |
+| Kierkegaard | 1813 | Philosophy | None (broke engagement) |
+| Marx | 1818 | Phil./econ | ~7 (3 survived) |
+| Galileo | 1564 | Physics/astro | 3 |
+| C.S. Peirce | 1839 | Logic/phil | None |
+| Nietzsche | 1844 | Philosophy | None |
+| Frege | 1848 | Logic/math | ✱ (died young; adopted) |
+| Tesla | 1856 | Physics/eng | None (self-described celibate) |
+| Russell | 1872 | Phil./math | 3 |
+| Einstein | 1879 | Physics | 3 |
+| Wittgenstein | 1889 | Philosophy | None |
+| Popper | 1902 | Philosophy | None (deliberate) |
+| Arendt | 1906 | Philosophy | None (chose not to) |
+| Gödel | 1906 | Logic/math | None |
+| Turing | 1912 | Math/CS | None |
+| Rawls | 1921 | Philosophy | 4 |
+
+**Rate:** 24/36 strictly childless (**67%**), 27/36 with no surviving line
+(**75%**); ~80–90% among pre-1850 philosophers. The "had children" rows skew
+*later-born* and toward *naturalists/scientists* (Darwin, Einstein, Galileo) over
+armchair philosophers — itself evidence for the era/field effect.
