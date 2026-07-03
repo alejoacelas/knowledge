@@ -14,6 +14,7 @@ export const nav: NavItem[] = [
   { href: '/governance-and-security/', label: 'Governance & security' },
   { href: '/comparisons/', label: 'Tag vs Code vs Cowork' },
   { href: '/design-principles/', label: 'Design principles' },
+  { href: '/build-your-own-connector/', label: 'Build your own connector' },
   { href: '/open-threads/', label: 'Open threads' },
   { href: '/glossary/', label: 'Glossary' },
 ];
