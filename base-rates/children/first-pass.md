@@ -1,73 +1,71 @@
-# Children — a first base-rate pass
+# Children — base-rate pass
 
-**Decision.** Whether to have children (as a man), and if so, when.
+## At a glance
 
-**Reference class.** Men who enabled others at scale, weighted toward those whose
-net impact is *confidently* positive — the "utilitarian enabler." Not raw fame or
-wealth; the test is scalable leverage on others plus a payoff you'd bet is
-positive-signed. Named anchors: Patrick Collison (wide, scalable reach) and Tyler
-Cowen (narrower reach, but the individuals he lifts have unusual leverage of their
-own).
+| | |
+|---|---|
+| **Question** | Whether to have children (as a man), and if so, when. |
+| **Reference class** | Men "successful by utilitarian lights" — large, confidently-positive impact, weighted toward *enablers* of others. Exact criteria still being defined (§ Reference class). |
+| **Whether** | Near-universal in the class. **82%** overall → **~100%** once you restrict to men past the decision and/or confidently-positive sign. |
+| **When** | Wide. First child median **~35**, range **22–48**, middle half ~29–41. Mostly a secular trend, not a strategy. |
+| **Why we can answer despite an unsettled class** | The "whether = yes" holds across *every* way we've drawn the class, from strict to loose — so the sign-vs-size question below barely moves this result. |
+| **Data** | One hand-curated table of 29 such men from biographical sources, compiled July 2026; n=28 with a verifiable answer. (Its thinness is the weakest link — see Curation.) |
 
-## The rate
+## The statistics
 
-- Of 28 such men with a verifiable answer, **82% have children** (86% if you count
-  Cowen raising a stepdaughter).
-- The childless cases are almost all an **age artifact**: 4 of 5 (John Collison,
-  Vitalik Buterin, Patrick Collison, Will MacAskill) are simply young enough that
-  the decision is still open. Restrict to men born before ~1975 — those past the
-  decision — and childbearing is **near-universal**. The single mature enabler
-  with no biological child is Tyler Cowen, and he co-parented a stepdaughter.
-- **Purifying the class sharpens the signal, not weakens it.** Drop the
-  contested-sign names (Musk, Bezos, Altman, Buterin, Andreessen) and keep only
-  the most-confidently-positive enablers — Borlaug, Salk, Shannon, Berners-Lee,
-  Torvalds, van Rossum, Yunus, Khan, Feeney, Karnofsky, Gates-as-philanthropist —
-  and the rate rises to **~100%** among those past the decision.
+**Whether — and how stable it is as you redraw the class:**
 
-## On timing
+| Class drawn as… | Rate |
+|---|---|
+| All 28 (any high-impact enabler, verifiable) | 23/28 = **82%** |
+| …counting Cowen's stepdaughter as raising a child | 24/28 = **86%** |
+| Restricted to men born before ~1975 (past the decision) | **~100%** (all but Cowen, who raised a stepchild) |
+| Restricted to the most-confidently-positive-sign names* | **~100%** |
 
-The class is far more informative about *whether* than *when*.
+\* Borlaug, Salk, Shannon, Berners-Lee, Torvalds, van Rossum, Yunus, Khan, Feeney, Karnofsky, Gates-as-philanthropist.
 
-- Age at first child ranges **22 → 48, median ~35**, middle half ~29–41.
-- Most of that spread is a secular trend, not a strategy: pre-1940 births fathered
-  in their early 20s (Buffett 22, Munger ~22); modern tech/knowledge figures in
-  their late 30s–40s (Gates 40, Altman 39, van Rossum 45, Graham ~48). Within your
-  own cohort the window is late-30s-ish and wide.
+The childless cases are almost entirely an **age artifact** — 4 of 5 (John Collison,
+Buterin, Patrick Collison, MacAskill) are simply young enough that the decision is
+still open. The number tightening *upward* as you purify the class is the key
+robustness fact: this answer does not depend on resolving sign-vs-size.
 
-## What it implies
+**When:** median ~35, range 22–48. Most of the spread is a secular shift —
+early-20s for pre-1940 births (Buffett 22, Munger ~22) → late-30s/40s for modern
+figures (Gates 40, Altman 39, van Rossum 45, Graham ~48) — not a chosen strategy.
 
-- **Whether:** the class points hard toward *yes*. Enabling others at scale and
-  raising children are not in tension in this pool, and the strongest-signed
-  exemplars all did both. The more you purify the class for confidently-positive
-  impact, the louder the yes.
-- **When:** the male base rate is permissively wide (into the 40s), so timing
-  looks low-stakes *on the male side* — but that's exactly the misleading part
-  (below).
+## Reference class — the part still being defined
+
+The rate is robust; *which people belong in the class* is doing the real work, and
+the hard axis is **sign vs. size** — how to weigh the scale of someone's impact
+against our confidence its sign is positive. We're deliberately not hard-coding a
+rule; we'll build it from individual cases (see the open thread I'm bringing you).
+What this table provisionally assumes:
+
+- **Impact ≈ scale × confidence-of-positive-sign.** Contested-sign giants (Musk,
+  Bezos, Altman, Buterin, Andreessen) are asterisked and droppable — dropping them
+  *raises* the rate, so this pass doesn't hinge on them.
+- **Mechanism:** weighted toward *enablers* (people who multiply others), the
+  closest class to me — but the broad "successful utilitarians" class is the
+  reusable object we're really after.
+- **Curation:** hand-picked. This is the weakest link — it risks selecting the
+  people we already had in mind. The upgrade is anchoring to external
+  impact/philanthropy/history lists and stress-testing who we left out.
 
 ## Caveats that bite (why "what they did" ≠ "what you should do")
 
-- **Survivorship.** A hand-picked winner pool shows a correlation inside
-  survivors, not that children caused — or didn't cost — impact. We never see the
-  equally-talented people whose trajectories differed.
-- **The male window misleads the couple's window.** These men's long fertility
-  lets "median ~35, common into the 40s" look safe. In a *partnered* decision the
-  binding constraint is usually the woman's fertility, which is far tighter. Do
-  not read the male age distribution as the couple's feasible frontier — this is
-  the one place the base rate could actively mislead a real decision.
+- **Survivorship.** A hand-picked winner pool shows a correlation inside survivors,
+  not that children caused — or didn't cost — impact.
+- **The male window misleads the couple's window.** These men's long fertility lets
+  "median ~35, common into the 40s" look safe. In a *partnered* decision the
+  binding constraint is usually the woman's fertility, far tighter. This is the one
+  place the base rate could actively mislead — don't read the male age distribution
+  as the couple's feasible frontier.
 - **Resources decouple their timing from yours** — staff, money, surrogacy, IVF
   widen their option set beyond a typical frontier.
 
-## One-line read
-
-*Whether: the class says yes, and more loudly the more you purify it for
-confidently-positive impact. When: the male base rate is wide and permissive, but
-the real constraint is a partner's fertility, not this table.*
-
----
-
 ## Raw pull (the table this rests on)
 
-Compiled July 2026. Child birth years are frequently private; ages marked "~" are
+Compiled July 2026. Child birth years are frequently private; "~" ages are
 estimates anchored to marriage years or secondary reports.
 
 | Person | Born | Class of impact | Kids? | # | Age at 1st |
@@ -106,9 +104,7 @@ estimates anchored to marriage years or secondary reports.
 
 **Two exemplar corrections worth carrying:**
 - **Patrick Collison** married Silvana Konermann in **2022** (2019 was the
-  engagement), and has **no children as of 2026** — at 37, still well inside the
-  window this sample shows is normal.
+  engagement), **no children as of 2026** — at 37, still well inside the window.
 - **Tyler Cowen** has **one stepdaughter, no biological children** (confirmed on
-  his own GMU page). The circulating claim of a biological daughter "Yana" is a
-  hallucinated AI-wiki error — false. No on-record quote states his *reason* for
-  not having his own children; the motivational reading is inference, not fact.
+  his own GMU page). The circulating "biological daughter Yana" claim is a
+  hallucinated AI-wiki error — false. No on-record quote gives his *reason*.
